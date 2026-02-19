@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HomePage</title>
+</head>
+<body>
+<h1>Welcome to the vacations requests site</h1>
+<h2>Please choose your info</h2>
+
+<form th:action="@{/showUserInterface}" th:object="${employee}" method="post">
+
+    Name:
+    <input type="text" th:field="*{name}"/>
+    <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+    <br><br>
+
+    Department:
+    <input type="text" th:field="*{department}"/>
+    <p th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></p>
+    <br><br>
+
+    Email:
+    <input type="text" th:field="*{email}"/>
+    <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+    <br><br>
+
+    Role:
+    <select th:field="*{role}">
+        <option th:each="role : ${roles}"
+                th:value="${role}"
+                th:text="${role}">
+        </option>
+    </select>
+    <br><br>
+
+    <input type="submit" value="OK">
+
+</form>
+
+</body>
+</html>

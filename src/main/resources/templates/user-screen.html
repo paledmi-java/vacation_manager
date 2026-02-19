@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menu</title>
+</head>
+<body>
+
+<h2>
+    <form th:action="@{/showAllUsersRequests}" method="get">
+        <input type="hidden" name="id" th:value="${employee.id}" />
+        <button>Show all your vacation requests</button>
+    </form>
+
+</h2>
+
+<br><br>
+
+<h2>
+    <a th:href="@{/createNewRequest(id=${employee.id})}">
+        <button type="button">Create a new vacation request</button>
+    </a>
+</h2>
+
+</body>
+</html>

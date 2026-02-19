@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New Vacation Request</title>
+    <style>
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            max-height: 300px;
+            resize: vertical;
+            padding: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Please enter your request:</h2>
+
+<form th:action="@{/saveRequest}" th:object="${request}" method="post">
+
+    <input type="hidden" th:field="*{employee.id}" />
+
+    Start date:
+    <input type="date" th:field="*{startDate}" />
+    <p th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></p>
+    <br><br>
+
+    End date:
+    <input type="date" th:field="*{endDate}" />
+    <p th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></p>
+    <br><br>
+
+    Comment:
+    <textarea th:field="*{comment}"></textarea>
+    <p th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}"></p>
+    <br><br>
+
+    <p th:if="${errorMessage}" style="color:red">
+        [[${errorMessage}]]
+    </p>
+
+    <br><br>
+
+    <button type="submit">Send request</button>
+</form>
+
+</body>
+</html>

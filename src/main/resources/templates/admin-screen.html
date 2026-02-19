@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>adminScreen</title>
+    <style>
+        table {
+            border-collapse: collapse; /* вместо cellspacing */
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid black; /* вместо border */
+            padding: 8px;            /* вместо cellpadding */
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+<h1 th:text="'Employees vacation requests'"></h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Employee name</th>
+        <th>Request creation date</th>
+        <th>Request status</th>
+        <th>Show full request</th>
+        <th>Approve request</th>
+        <th>Reject request</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="req : ${requestsList}">
+        <td th:text="${req.employee.name}"></td>
+        <td th:text="${req.startDate}"></td>
+        <td th:text="${req.status}"></td>
+
+        <td>
+            <form th:action="@{/showRequest}" method="get">
+                <input type="hidden" th:name="requestId" th:value="${req.id}"/>
+                <input type="hidden" name="id" th:value="${id}"/>
+                <button type="submit">Show full request</button>
+            </form>
+        </td>
+
+        <td>
+            <form th:action="@{/approveRequest}" method="post">
+                <input type="hidden" th:name="requestId" th:value="${req.id}"/>
+                <input type="hidden" name="id" th:value="${id}"/>
+                <button type="submit"
+                        onclick="return confirm('Are you sure?')"
+                        th:disabled="${req.status == null or req.status.name() != 'NEW'}">
+                    Approve request
+                </button>
+
+            </form>
+        </td>
+
+        <td>
+            <form th:action="@{/addRejectComment}" method="get">
+                <input type="hidden" th:name="requestId" th:value="${req.id}"/>
+                <input type="hidden" name="id" th:value="${id}"/>
+                <button type="submit"
+                        onclick="return confirm('Are you sure?')"
+                        th:disabled="${req.status == null or req.status.name() != 'NEW'}">
+                    Reject request
+                </button>
+            </form>
+        </td>
+
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

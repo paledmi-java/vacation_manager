@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Details</title>
+</head>
+<body>
+<!-- Отображаем текст комментария -->
+<p th:text="${request.comment}"></p>
+
+<!-- Кнопка назад -->
+<form th:action="@{/goBack}" th:object="${request}" method="get">
+    <input type="hidden" name="requestId" th:value="${request.id}" />
+    <input type="hidden" name="id" th:value="${id}"/>
+    <button type="submit">Go back</button>
+</form>
+</body>
+</html>
