@@ -112,8 +112,16 @@ public class EmployeeController {
         model.addAttribute("employee", employee);
         model.addAttribute("requestsList", employee.getVacationRequestList());
 
-        return "redirect:/showAllUsersRequests?id=" + employee.getId();
+        return "redirect:/userMenu?id=" + employee.getId();
     }
+
+    @GetMapping("/userMenu")
+    public String userMenu(@RequestParam("id") int id, Model model) {
+        Employee employee = employeeService.getEmployee(id);
+        model.addAttribute("employee", employee);
+        return "user-screen"; // твоя главная страница для пользователя
+    }
+
 
     @GetMapping("/showRequest")
     public String showRequest(@RequestParam("requestId") int requestId, @RequestParam("id") int userId, Model model){
